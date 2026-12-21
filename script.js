@@ -4,6 +4,7 @@ const translations = {
     page_description:"Bobacita en Tijuana: limonadas, aguas frescas, café y boba, hechos con amor para ti.",
     main_navigation:"Navegación principal", mobile_navigation:"Navegación móvil", language_switch:"Cambiar idioma", menu_categories:"Categorías del menú", open_menu:"Abrir menú",
     nav_home:"Inicio", nav_menu:"Menú", nav_locations:"Ubicaciones", nav_featured:"Bebida destacada", nav_story:"Nuestra historia", nav_catering:"Eventos & Catering", nav_follow:"Síguenos",
+    nav_brands:"Nuestras marcas", family_kicker:"NUESTRA FAMILIA", family_title:"Conoce nuestras marcas", family_lead:"Bobacita comparte la mesa con estas marcas de VietMex Comida Co. Cada sitio tiene su propio menú e información.", family_chica:"Chun Kuns vietnamitas para compartir", family_pho:"Pho reconfortante, listo para llevar", family_caja:"Platillos de arroz con sabor vietnamita", family_visit:"Visitar sitio ↗", family_parent:"Somos parte de",
     locations_prompt:"¿DÓNDE NOS VISITAS?", locations_title:"Nuestras ubicaciones", locations_subtitle:"El mismo menú de bebidas en Santa Fe y Palacio Municipal. Elige dónde recoger al ordenar.",
     location_choice:"Elige tu ubicación para ver el menú disponible.", location_menu_kicker:"📍 ESTÁS VIENDO:", location_menu_title:"MENÚ — ", change_location:"CAMBIAR UBICACIÓN",
     directions:"CÓMO LLEGAR", location_view:"VER MENÚ", location_download:"DESCARGAR MENÚ", menu_page:"Página",
@@ -77,6 +78,7 @@ const translations = {
     page_description:"Bobacita in Tijuana: lemonades, aguas frescas, coffee, and boba, made with love for you.",
     main_navigation:"Main navigation", mobile_navigation:"Mobile navigation", language_switch:"Change language", menu_categories:"Menu categories", open_menu:"Open menu",
     nav_home:"Home", nav_menu:"Menu", nav_locations:"Locations", nav_featured:"Featured drink", nav_story:"Our story", nav_catering:"Events & Catering", nav_follow:"Follow us",
+    nav_brands:"Our brands", family_kicker:"OUR FAMILY", family_title:"Meet our brands", family_lead:"Bobacita shares the table with these VietMex Comida Co. brands. Each website has its own menu and information.", family_chica:"Vietnamese Chun Kuns to share", family_pho:"Comforting pho, ready to go", family_caja:"Vietnamese-inspired rice dishes", family_visit:"Visit website ↗", family_parent:"Part of",
     locations_prompt:"WHERE ARE YOU VISITING US?", locations_title:"Our locations", locations_subtitle:"The same drinks menu at Santa Fe and City Hall. Choose pickup when ordering.",
     location_choice:"Choose your location to see the available menu.", location_menu_kicker:"📍 YOU'RE VIEWING:", location_menu_title:"MENU — ", change_location:"CHANGE LOCATION",
     directions:"GET DIRECTIONS", location_view:"VIEW MENU", location_download:"DOWNLOAD MENU", menu_page:"Page",
@@ -612,3 +614,4 @@ if(featuredPromo){
   });
   if(selectedLocation?.slug === "palacio-municipal") promoTimer = setTimeout(showFeaturedPromo, 1400);
 }
+

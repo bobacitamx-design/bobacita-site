@@ -8,9 +8,9 @@ const translations = {
     locations_prompt:"¿DÓNDE NOS VISITAS?", locations_title:"Nuestras ubicaciones", locations_subtitle:"El mismo menú de bebidas en Santa Fe y Palacio Municipal. Elige dónde recoger al ordenar.",
     location_choice:"Elige tu ubicación para ver el menú disponible.", location_menu_kicker:"📍 ESTÁS VIENDO:", location_menu_title:"MENÚ — ", change_location:"CAMBIAR UBICACIÓN",
     directions:"CÓMO LLEGAR", location_view:"VER MENÚ", location_download:"DESCARGAR MENÚ", menu_page:"Página",
-    municipal_page_title:"📍 PALACIO MUNICIPAL", municipal_current_menu:"MENÚ Y PRECIOS ACTUALIZADOS", municipal_order_whatsapp:"ORDENAR POR WHATSAPP", municipal_order_product:"PEDIR", municipal_call:"LLAMAR PARA ORDENAR", municipal_view_menu:"VER MENÚ", municipal_favorites:"FAVORITAS", municipal_favorite_action:"Ver bebida", municipal_show_drinks:"bebidas · tocar para ver",
+    municipal_page_title:"📍 PALACIO MUNICIPAL", municipal_current_menu:"MENÚ Y PRECIOS ACTUALIZADOS", municipal_order_whatsapp:"ORDENAR EN LÍNEA", municipal_order_product:"PEDIR", municipal_call:"LLAMAR PARA CONSULTAS", municipal_view_menu:"VER MENÚ", municipal_favorites:"FAVORITAS", municipal_favorite_action:"Ver bebida", municipal_show_drinks:"bebidas · tocar para ver",
     municipal_also_available_in:"También disponibles en",
-    shared_menu_title:"MENÚ DE BEBIDAS BOBACITA", pickup_intro:"Explora las bebidas y elige dónde recoger al ordenar.", pickup_title:"¿Dónde recoges tu pedido?", pickup_description:"Elige tu ubicación para continuar por WhatsApp.", pickup_close:"Cerrar", pickup_at:"Para recoger en",
+    shared_menu_title:"MENÚ DE BEBIDAS BOBACITA", pickup_intro:"Ordena comida y bebidas en línea para recoger o solicitar entrega en zonas disponibles.", pickup_title:"¿Dónde recoges tu pedido?", pickup_description:"Continúa a nuestra tienda en línea.", pickup_close:"Cerrar", pickup_at:"Para recoger en",
     promo_close:"Cerrar promoción", promo_kicker:"NUESTRA ESPECIALIDAD", promo_description:"Cremoso, dulce y con ese irresistible sabor a azúcar morena y crème brûlée. 🤎", promo_view_drink:"VER ESPECIAL", promo_view_menu:"VER MENÚ", limited_kicker:"EDICIÓN LIMITADA · PALACIO MUNICIPAL", limited_title:"Matcha Latte + Strawberry Matcha", limited_description:"Dos bebidas cremosas y refrescantes para disfrutar en Palacio Municipal.",
     drinks_artwork_title:"Menú de bebidas · Bobacita", food_artwork_title:"Menú de comida · Chica Chun Kun", food_artwork_alt:"Menú de comida Chica Chun Kun con pho vaso, chun kun, combos y cajas de arroz", enlarge_artwork:"Toca la imagen para verla más grande",
     holiday_kicker:"ESPECIAL DE TEMPORADA · PALACIO MUNICIPAL", holiday_title:"¡2×1 en bebidas participantes!", holiday_description:"Paga una y llévate otra gratis. Síguenos en redes y muéstranos que nos sigues al pedir. Consulta las bebidas participantes en el cartel.", holiday_front_alt:"Bobacita y Chica Chun Kun: bebidas, comida vietnamita y código QR del menú", holiday_offer_alt:"Cartel de promoción 2×1 con las cinco bebidas participantes", holiday_follow:"Síguenos para ver ofertas semanales:", holiday_review:"¿Ya nos visitaste? Comparte tu experiencia en una reseña honesta.", holiday_review_link:"Ver Bobacita en Google Maps",
@@ -82,9 +82,9 @@ const translations = {
     locations_prompt:"WHERE ARE YOU VISITING US?", locations_title:"Our locations", locations_subtitle:"The same drinks menu at Santa Fe and City Hall. Choose pickup when ordering.",
     location_choice:"Choose your location to see the available menu.", location_menu_kicker:"📍 YOU'RE VIEWING:", location_menu_title:"MENU — ", change_location:"CHANGE LOCATION",
     directions:"GET DIRECTIONS", location_view:"VIEW MENU", location_download:"DOWNLOAD MENU", menu_page:"Page",
-    municipal_page_title:"📍 CITY HALL", municipal_current_menu:"CURRENT MENU & PRICES", municipal_order_whatsapp:"ORDER ON WHATSAPP", municipal_order_product:"ORDER", municipal_call:"CALL TO ORDER", municipal_view_menu:"VIEW MENU", municipal_favorites:"FAVORITES", municipal_favorite_action:"View drink", municipal_show_drinks:"drinks · tap to view",
+    municipal_page_title:"📍 CITY HALL", municipal_current_menu:"CURRENT MENU & PRICES", municipal_order_whatsapp:"ORDER ONLINE", municipal_order_product:"ORDER", municipal_call:"CALL FOR QUESTIONS", municipal_view_menu:"VIEW MENU", municipal_favorites:"FAVORITES", municipal_favorite_action:"View drink", municipal_show_drinks:"drinks · tap to view",
     municipal_also_available_in:"Also available in",
-    shared_menu_title:"BOBACITA DRINKS MENU", pickup_intro:"Browse the drinks, then choose your pickup location when ordering.", pickup_title:"Where will you pick up?", pickup_description:"Choose your location to continue on WhatsApp.", pickup_close:"Close", pickup_at:"Pickup at",
+    shared_menu_title:"BOBACITA DRINKS MENU", pickup_intro:"Order food and drinks online for pickup or delivery in available areas.", pickup_title:"Where will you pick up?", pickup_description:"Continue to our online store.", pickup_close:"Close", pickup_at:"Pickup at",
     promo_close:"Close promotion", promo_kicker:"FEATURED DRINK", promo_description:"Creamy, sweet, with an irresistible brown sugar and crème brûlée flavor.", promo_view_drink:"VIEW SPECIAL", promo_view_menu:"VIEW MENU", limited_kicker:"LIMITED EDITION · CITY HALL", limited_title:"Matcha Latte + Strawberry Matcha", limited_description:"Two creamy, refreshing drinks to enjoy at City Hall.",
     drinks_artwork_title:"Drinks menu · Bobacita", food_artwork_title:"Food menu · Chica Chun Kun", food_artwork_alt:"Chica Chun Kun food menu with pho vaso, egg rolls, combos and rice boxes", enlarge_artwork:"Tap the image to view it larger",
     holiday_kicker:"HOLIDAY SEASON SPECIAL · CITY HALL", holiday_title:"Buy one, get one on selected drinks!", holiday_description:"Pay for one and get another free. Follow us on social media and show us when you order. See the poster for participating drinks.", holiday_front_alt:"Bobacita and Chica Chun Kun: drinks, Vietnamese food and a menu QR code", holiday_offer_alt:"Buy-one-get-one poster with five participating drinks", holiday_follow:"Follow us for weekly offers:", holiday_review:"Visited us already? Share your experience in an honest review.", holiday_review_link:"View Bobacita on Google Maps",
@@ -228,15 +228,7 @@ function renderLocations(lang){
   document.getElementById("municipal-sticky-order").hidden = !directOrder;
   municipal.setAttribute("aria-labelledby", directOrder ? "municipal-page-title" : "selected-menu-title");
   if(directOrder){
-    const ordering = selectedLocation.ordering;
-    const phone = ordering.countryCode + ordering.phone;
-    const message = ordering.message[lang] || ordering.message.es;
-    document.querySelectorAll("[data-municipal-whatsapp]").forEach(link=>{
-      link.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-      link.target = "_blank";
-      link.rel = "noopener";
-    });
-    document.querySelectorAll("[data-municipal-call]").forEach(link=>link.href = `tel:+${phone}`);
+    document.querySelectorAll("[data-municipal-whatsapp]").forEach(link=>{link.href = "https://pedidos.bobacita.com";});
     document.querySelectorAll("[data-municipal-directions]").forEach(link=>link.href = selectedLocation.maps);
   }
   document.getElementById("ubicaciones").classList.toggle("has-selection", Boolean(selectedLocation));
@@ -369,7 +361,7 @@ function renderLocations(lang){
           order.className = "municipal-product-order";
           order.textContent = dictionary.municipal_order_product;
           const orderLine = `1 × ${productName}${product.size ? ` — ${product.size}` : ""} — $${product.price} MXN`;
-          order.href = "#pickup-dialog";
+          order.href = "https://pedidos.bobacita.com";
           order.dataset.orderLine = orderLine;
           order.setAttribute("aria-label", `${dictionary.municipal_order_product}: ${productName}`);
           item.append(order);
@@ -471,34 +463,9 @@ document.querySelectorAll(".lang-switch button").forEach(button=>{
 
 setLanguage(localStorage.getItem("bobacita-lang") || "es");
 
-const pickupDialog = document.getElementById("pickup-dialog");
 document.addEventListener("click", event=>{
-  const orderLink = event.target.closest(".municipal-product-order, [data-municipal-whatsapp], #choose-pickup");
-  if(!orderLink) return;
-  event.preventDefault();
-  const lang = document.documentElement.lang;
-  const dictionary = translations[lang] || translations.es;
-  const options = document.getElementById("pickup-options");
-  options.replaceChildren();
-  for(const location of locations){
-    const name = location.name[lang] || location.name.es;
-    const line = orderLink.dataset.orderLine;
-    const message = lang === "en"
-      ? `Hello Bobacita 👋\nI would like to order${line ? `:\n${line}` : ":\n________________"}\n\n${dictionary.pickup_at} ${name}.\n\nName: ________________`
-      : `Hola Bobacita 👋\nQuiero ordenar${line ? `:\n${line}` : ":\n________________"}\n\n${dictionary.pickup_at} ${name}.\n\nNombre: ________________`;
-    const phone = location.ordering.countryCode + location.ordering.phone;
-    const option = document.createElement("a");
-    option.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-    option.target = "_blank";
-    option.rel = "noopener";
-    option.textContent = name;
-    option.addEventListener("click",()=>pickupDialog.close());
-    options.append(option);
-  }
-  pickupDialog.showModal();
-});
-pickupDialog.addEventListener("click",event=>{
-  if(event.target === pickupDialog) pickupDialog.close();
+  const orderLink = event.target.closest("#choose-pickup");
+  if(orderLink && orderLink.tagName === "BUTTON") { event.preventDefault(); window.location.assign("https://pedidos.bobacita.com"); }
 });
 
 document.getElementById("change-location")?.addEventListener("click", event=>{

@@ -98,7 +98,11 @@ window.BobacitaLocations = [
       { id:"municipal-cafe", expandable:true, heading:{es:"Café y tés · Boba favoritos",en:"Coffee & tea · Boba favorites"}, products:[
         {id:"municipal-cafe-saigon",name:{es:"Sueño Saigón",en:"Sueño Saigón"},description:{es:"Café vietnamita",en:"Vietnamese coffee"},price:95,image:"assets/web/municipal/menu/sueno-saigon.webp"},
         {id:"municipal-te-thai",name:{es:"Té Tailandés",en:"Thai Tea"},price:95,image:"assets/web/municipal/menu/sube-el-thai.webp"},
-        {id:"municipal-creme-brulee",name:{es:"Azúcar Crème Brûlée",en:"Brown Sugar Crème Brûlée"},price:115,image:"assets/web/municipal/menu/creme-brulee.webp"}
+        {id:"municipal-creme-brulee",name:{es:"Azúcar Crème Brûlée",en:"Brown Sugar Crème Brûlée"},price:115,image:"assets/web/municipal/menu/creme-brulee.webp"},
+        {id:"municipal-matcha-latte",cityHallOnly:true,name:{es:"Matcha Latte",en:"Matcha Latte"},price:95,image:"assets/web/municipal/menu/matcha-latte-pos.webp"},
+        {id:"municipal-matcha-fresa",cityHallOnly:true,name:{es:"Matcha de Fresa",en:"Strawberry Matcha"},price:115,image:"assets/web/municipal/menu/strawberry-matcha-pos.webp"},
+        {id:"municipal-cafe-caliente",cityHallOnly:true,name:{es:"Café Caliente",en:"Hot Coffee"},size:"300 ML",price:55,image:"assets/web/municipal/menu/hot-coffee-pos.webp"},
+        {id:"municipal-cafe-frio",cityHallOnly:true,name:{es:"Café Frío",en:"Iced Coffee"},size:"500 ML",price:55,image:"assets/web/municipal/menu/iced-coffee-pos.webp"}
       ]},
       { heading: {es:"Toppings disponibles para limonadas",en:"Lemonade toppings"}, items: {es:["Popping Boba de Mango","Popping Boba de Fresa","Popping Boba de Arándano"],en:["Mango Popping Boba","Strawberry Popping Boba","Blueberry Popping Boba"]} }
     ]
@@ -107,4 +111,7 @@ window.BobacitaLocations = [
 
 // Both branches display the same drinks. Each keeps its own location details and downloads.
 window.BobacitaLocations[0].favoritePhotos = window.BobacitaLocations[1].favoritePhotos;
-window.BobacitaLocations[0].groups = window.BobacitaLocations[1].groups;
+// City Hall adds current café products; keep Santa Fe's published drink list unchanged.
+window.BobacitaLocations[0].groups = window.BobacitaLocations[1].groups.map(group =>
+  group.id === "municipal-cafe" ? {...group, products: group.products.filter(product => !product.cityHallOnly)} : group
+);
